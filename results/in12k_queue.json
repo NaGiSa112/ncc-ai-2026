@@ -1,0 +1,16 @@
+{
+ "note": "只换预训练起点（in1k → in12k_ft_in1k），其余配方与 guosai_448_s42 完全一致",
+ "queue": [
+  {
+   "R1": {
+    "rc": 0,
+    "minutes": 59.0,
+    "note": "in12k@448 seed42（对照 guosai_448_s42）",
+    "out_dir": "E:\\挑战赛\\runs\\guosai_448i12k_s42",
+    "pretrained": "in12k_ft_in1k",
+    "epochs": 12,
+    "last_val_auc": 0.8795199528693782
+   }
+  }
+ ]
+}
