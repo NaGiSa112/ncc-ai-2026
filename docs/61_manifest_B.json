@@ -1,0 +1,49 @@
+{
+ "generated_at": "2026-12-03 06:01:57",
+ "python": "3.12.14",
+ "versions": {
+  "torch": "2.9.1+cu128",
+  "torchvision": "0.24.1+cu128",
+  "timm": "1.0.30",
+  "numpy": "2.5.4",
+  "pandas": "3.0.1",
+  "PIL": "13.0.0"
+ },
+ "work_dir": "D:\\HLW\\cxr_work\\ab_work",
+ "recipe_note": "12 epochs, last.pt only, fold5 in train; no external data; general-domain ImageNet pretrained init only",
+ "weights": [
+  {
+   "tag": "repvit_s43",
+   "file": "last.pt",
+   "path": "D:\\HLW\\cxr_work\\ab_work\\runs\\ab_repvit_m09_s43\\last.pt",
+   "size_mb": 18.42,
+   "sha256": "8ae1086ac727a6389bb45113253174053bcee467d8cc21dbf0f28c11642ca6b1",
+   "loadable": true,
+   "batch": 16,
+   "minutes": 77.0,
+   "law": "仅 last.pt 可用；best.pt 未使用（fold5 在训练集内）"
+  },
+  {
+   "tag": "mvitv2_s43",
+   "file": "last.pt",
+   "path": "D:\\HLW\\cxr_work\\ab_work\\runs\\ab_mobilevitv2_100_s43\\last.pt",
+   "size_mb": 16.91,
+   "sha256": "27fd61ee5d7d480502cd1f349fae9942a832a988df7c4ac5c257e9bca12a0972",
+   "loadable": true,
+   "batch": 16,
+   "minutes": 128.6,
+   "law": "仅 last.pt 可用；best.pt 未使用（fold5 在训练集内）"
+  },
+  {
+   "tag": "tiny448_s45",
+   "file": "last.pt",
+   "path": "D:\\HLW\\cxr_work\\ab_work\\runs\\ab_tiny448_s45\\last.pt",
+   "size_mb": 106.19,
+   "sha256": "236c26c0c4508f05687a5cff112d5784fe1e56dfdffe19925676984d0d6575a3",
+   "loadable": true,
+   "batch": 8,
+   "minutes": 150.5,
+   "law": "仅 last.pt 可用；best.pt 未使用（fold5 在训练集内）"
+  }
+ ]
+}

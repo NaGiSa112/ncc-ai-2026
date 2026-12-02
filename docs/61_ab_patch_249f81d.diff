@@ -1,0 +1,78 @@
+diff --git a/src/cxr/cache.py b/src/cxr/cache.py
+index 0bd5c1c..a8659dd 100644
+--- a/src/cxr/cache.py
++++ b/src/cxr/cache.py
+@@ -68,6 +68,26 @@ def load_square_views(path: str, cache_size: int, sizes) -> dict[int, np.ndarray
+                                       dtype=np.uint8) for size in set(sizes)}
+ 
+ 
++def _resolve_existing(path: str, data_root: str) -> str:
++    """多根回退：合并后的 train.csv 里，图片可能分散在旧/新两个数据根下。
++
++    tools/ab/oneclick.py 通过 CXR_EXTRA_ROOTS（os.pathsep 分隔）传入这两个根；
++    这里把 ``<data_root>/<split>/<sub>/<study>/<x>.jpg`` 的相对路径依次到各根下找。
++    找不到时返回原路径，让上层的 FileNotFoundError 保留原始报错。
++    """
++    if os.path.exists(path):
++        return path
++    extra = os.environ.get("CXR_EXTRA_ROOTS", "")
++    if not extra:
++        return path
++    rel = os.path.relpath(path, data_root)
++    for root in [r for r in extra.split(os.pathsep) if r]:
++        cand = os.path.join(root, rel)
++        if os.path.exists(cand):
++            return cand
++    return path
++
++
+ def build_cache(split: str, size: int = 448, workers: int = 16, data_root: str = DATA,
+                 cache_dir: str = CACHE, overwrite: bool = False):
+     os.makedirs(cache_dir, exist_ok=True)
+@@ -75,6 +95,7 @@ def build_cache(split: str, size: int = 448, workers: int = 16, data_root: str =
+     out_meta = os.path.join(cache_dir, f"{split}_{size}.json")
+     df = read_split(split, data_root)
+     paths = [image_path(split, r.Subject_id, r.Study_id, r.Dicom_id, data_root) for r in df.itertuples()]
++    paths = [_resolve_existing(p, data_root) for p in paths]
+     if os.path.exists(out_npy) and os.path.exists(out_meta) and not overwrite:
+         print(f"[cache] {split}: exists -> {out_npy}")
+         return out_npy, out_meta
+diff --git a/src/cxr/models.py b/src/cxr/models.py
+index 01a788f..707f94a 100644
+--- a/src/cxr/models.py
++++ b/src/cxr/models.py
+@@ -256,6 +256,11 @@ def _build_backbone(arch: str, pretrained: bool, drop_path: float, final_norm: b
+                     in_ch: int = 1, img_size: int = 0):
+     import torchvision as tv
+ 
++    # 任务单用 "timm:<arch>" 的形式指定任意 timm 骨干（队友 A/B 任务单第六节）。
++    # 这里剥掉前缀，让下面的家族分支按真实 arch 名匹配。
++    if arch.startswith("timm:"):
++        arch = arch.split(":", 1)[1]
++
+     if final_norm and not arch.startswith("convnext"):
+         raise ValueError("final_norm is currently supported only for ConvNeXt")
+     if arch.startswith("convnext"):
+@@ -302,11 +307,18 @@ def _build_backbone(arch: str, pretrained: bool, drop_path: float, final_norm: b
+         net.classifier = nn.Identity()
+         return net, feat_dim
+ 
+-    if arch.startswith(("caformer", "swinv2", "convnextv2", "maxvit", "coatnet")):
+-        # timm 分支：MetaFormer / SwinV2 / ConvNeXtV2 等。预训练数据均为通用自然图像
+-        # （ImageNet-22K / SAIL 蒸馏 / IN1K），不使用任何医学权重。
++    if arch.startswith(("caformer", "swinv2", "convnextv2", "maxvit", "coatnet",
++                        "repvit", "mobilevitv2")):
++        # timm 分支：MetaFormer / SwinV2 / ConvNeXtV2 / RepViT / MobileViTv2 等。
++        # 预训练数据均为通用自然图像（ImageNet-22K / SAIL 蒸馏 / IN1K），不使用任何医学权重。
+         import timm
+-        kw = dict(pretrained=pretrained, num_classes=0, drop_path_rate=drop_path)
++        # RepViT 的构造器不接受 drop_path_rate（实测 TypeError，且模型内部没有
++        # StochasticDepth 模块）；MobileViTv2 接受该参数但同样没有任何 StochasticDepth，
++        # 传了也是空操作。所以对这两族按“无 drop_path”构造，并在日志里打印实际值。
++        _no_dp = arch.startswith(("repvit", "efficientvit", "mobilevitv2"))
++        kw = dict(pretrained=pretrained, num_classes=0)
++        if not _no_dp:
++            kw["drop_path_rate"] = drop_path
+         # 云端常常连不上 huggingface.co（国内容器），但能连 modelscope.cn。
+         # 设 CXR_WEIGHTS_DIR 后，从 <dir>/<arch>/model.safetensors 直接加载，完全不走网络。
+         wdir = os.environ.get("CXR_WEIGHTS_DIR", "")
