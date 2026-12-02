@@ -151,7 +151,7 @@ def preflight(repo: str, old_root: str, new_root: str) -> str:
 
     fold_csv = os.path.join(repo, "data", "folds_merged.csv")
     if not os.path.exists(fold_csv):
-        die(f"找不到折表 {fold_csv}", "请确认分支正确（teammates/ab-8gb-parallel 带这张表）")
+        die(f"找不到折表 {fold_csv}", "请确认分支正确（国赛方案-队友 分支带这张表）")
     log(f"折表    {fold_csv}")
     return amp
 
