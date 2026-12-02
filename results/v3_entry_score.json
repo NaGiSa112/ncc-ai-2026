@@ -1,0 +1,47 @@
+{
+ "gate": 0.36,
+ "entry": "国赛\\提交材料_final\\队长名_提交材料\\code\\predict_and_cost.py",
+ "sets": {
+  "old_valid": {
+   "n_study": 859,
+   "composite": 0.6096251802492304,
+   "macro_auc": 0.8144801816992212,
+   "macro_ap": 0.40477017879923965,
+   "f1_at_gate": 0.5823943661971831
+  },
+  "new_valid": {
+   "n_study": 700,
+   "composite": 0.6210585630620898,
+   "macro_auc": 0.8134735647169723,
+   "macro_ap": 0.4286435614072074,
+   "f1_at_gate": 0.5686448184233835
+  },
+  "merged": {
+   "n_study": 1559,
+   "composite": 0.6124219914738362,
+   "macro_auc": 0.8131905327213559,
+   "macro_ap": 0.4116534502263166,
+   "f1_at_gate": 0.576304433111024
+  }
+ },
+ "costs": {
+  "old_valid": {
+   "avg_cost": 283.688,
+   "avg_cost_infer": 236.478,
+   "n_samples": 100,
+   "n_fail": 0,
+   "warmup": 5,
+   "seed": 2026,
+   "metric": "ms, 单 study 端到端(多图合并一次前向+study 聚合), batch=1(study)"
+  },
+  "new_valid": {
+   "avg_cost": 152.133,
+   "avg_cost_infer": 95.666,
+   "n_samples": 100,
+   "n_fail": 0,
+   "warmup": 5,
+   "seed": 2026,
+   "metric": "ms, 单 study 端到端(多图合并一次前向+study 聚合), batch=1(study)"
+  }
+ }
+}

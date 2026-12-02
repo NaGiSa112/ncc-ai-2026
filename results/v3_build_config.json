@@ -1,0 +1,16 @@
+{
+ "b3_share": 0.5,
+ "gate": 0.28,
+ "note": "v3: donor_v21(旧数据) -> b3_merged(合并数据重训), B3 15% -> 50%, Gate 0.36 -> 0.28",
+ "evidence": {
+  "entry_merged": 0.612422,
+  "old": 0.609625,
+  "new": 0.621059,
+  "scan_peak_share": 0.5,
+  "bootstrap_delta": 0.006389,
+  "bootstrap_ci95": [
+   -9.4e-05,
+   0.01328
+  ]
+ }
+}
