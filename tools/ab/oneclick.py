@@ -100,6 +100,48 @@ ROLES = {
 
 OOM_MARKS = ("out of memory", "CUDA error: out of memory", "OutOfMemoryError")
 
+# 与主线环境对齐的关键版本（见 requirements-ab.txt）。只警告不阻断：
+# 强行 die 会让「timm 差一个补丁号」这种无关紧要的漂移卡死队友，
+# 但 timm 的大版本漂移会改变 arch id 与初始权重对应关系，必须让人看见。
+EXPECTED_VERSIONS = {
+    "torch": "2.9.1",
+    "torchvision": "0.24.1",
+    "timm": "1.0.30",
+    "numpy": "2.5.4",
+    "pandas": "3.0.1",
+    "PIL": "13.0.0",
+}
+
+
+def installed_versions() -> dict:
+    out = {}
+    for name in EXPECTED_VERSIONS:
+        try:
+            m = __import__(name)
+            out[name] = getattr(m, "__version__", "?")
+        except Exception:                                       # noqa: BLE001
+            out[name] = "缺失"
+    return out
+
+
+def check_versions() -> None:
+    got = installed_versions()
+    bad = []
+    for name, want in EXPECTED_VERSIONS.items():
+        have = got.get(name, "缺失")
+        if have == "缺失":
+            bad.append(f"{name} 未安装（需要 {want}）")
+            continue
+        if have.split("+")[0] != want:
+            mood = "⚠️ " if have.split(".")[0] != want.split(".")[0] else "·  "
+            bad.append(f"{mood}{name} {have}（主线 {want}）")
+    if bad:
+        log("版本与主线不一致：")
+        for b in bad:
+            log(f"      {b}")
+        log("     → 小版本漂移通常无碍；**timm 大版本差异会影响 arch 与初始权重，务必告知我们**")
+
+
 
 def log(msg: str) -> None:
     print(f"[{time.strftime('%H:%M:%S')}] {msg}", flush=True)
@@ -137,7 +179,9 @@ def preflight(repo: str, old_root: str, new_root: str) -> str:
         import timm                                                  # noqa: F401
         log(f"timm    {timm.__version__}")
     except Exception:                                              # noqa: BLE001
-        die("import timm 失败", "pip install timm==1.0.30")
+        die("import timm 失败", "pip install -r requirements-ab.txt")
+
+    check_versions()
 
     # amp：Ampere 及以上用 bf16（与主线一致），否则退回 fp16
     amp = "bf16" if cap[0] >= 8 else "fp16"
@@ -332,7 +376,7 @@ def verify(repo: str, work: str, results: list[dict]) -> dict:
     manifest = {
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "python": sys.version.split()[0],
-        "torch": getattr(__import__("torch"), "__version__", "?"),
+        "versions": installed_versions(),
         "work_dir": work,
         "recipe_note": "12 epochs, last.pt only, fold5 in train; no external data; "
                        "general-domain ImageNet pretrained init only",
