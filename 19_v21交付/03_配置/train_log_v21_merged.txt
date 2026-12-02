@@ -1,0 +1,35 @@
+07:41:48 [backbone] efficientnet_b3.ra2_in1k
+07:41:48 [backbone] license=apache-2.0  dataset=ImageNet-1k  sha256=None...
+07:41:48 [pw] pos_weight_pow=0.5  pw10=1.09  pw9=['4.90', '4.90', '3.32', '2.65', '3.32', '4.90', '1.73', '1.56', '1.73']
+07:43:57 [backbone] efficientnet_b3.ra2_in1k
+07:43:57 [backbone] license=apache-2.0  dataset=ImageNet-1k  sha256=279d2a53898aa89d...
+07:43:57 [pw] pos_weight_pow=0.5  pw10=1.09  pw9=['4.90', '4.90', '3.32', '2.65', '3.32', '4.90', '1.73', '1.56', '1.73']
+07:44:05 [cfg] size=384 clahe=False batch=8 workers=2 bal=False seed=42 full_ft=True pool=lse loss=bce pos_weight_pow=0.5 bb_lr_mult=1.0 ema=0.9995 mixup=0.0 drop_path=0.0 accum=1 grad_ckpt=False low_mem=False
+07:44:05 [param] 可训练 10.71M / 总计 10.7M
+07:44:05 [ema] 开启 EMA, decay=0.9995
+07:44:32 epoch 1/1  loss 2.8525  AUC nan  macroF1@0.5 0.1433  [27s]  (EMA)
+07:44:33 done. best macroAUC = 0.0000
+07:44:33 [compliance] 已写入 D://xiangmu//x//17_v21合并训练//runs//smoke\compliance.json
+07:44:59 [backbone] efficientnet_b3.ra2_in1k
+07:44:59 [backbone] license=apache-2.0  dataset=ImageNet-1k  sha256=279d2a53898aa89d...
+07:44:59 [pw] pos_weight_pow=0.5  pw10=1.18  pw9=['5.78', '4.76', '4.79', '3.49', '2.91', '2.11', '2.09', '1.89', '1.87']
+07:45:08 [cfg] size=384 clahe=False batch=8 workers=4 bal=False seed=42 full_ft=True pool=lse loss=bce pos_weight_pow=0.5 bb_lr_mult=1.0 ema=0.9995 mixup=0.0 drop_path=0.0 accum=1 grad_ckpt=False low_mem=False
+07:45:08 [param] 可训练 10.71M / 总计 10.7M
+07:45:08 [ema] 开启 EMA, decay=0.9995
+07:55:29 epoch 1/20  loss 1.1787  AUC 0.7240  macroF1@0.5 0.1494  [621s]  (EMA)
+07:55:29   -> 新最优 AUC=0.7240, 已保存 best.pt (43.4MB)
+08:04:58 epoch 2/20  loss 0.7382  AUC 0.7862  macroF1@0.5 0.3968  [568s]  (EMA)
+08:04:58   -> 新最优 AUC=0.7862, 已保存 best.pt (43.4MB)
+08:14:23 epoch 3/20  loss 2.0721  AUC 0.7971  macroF1@0.5 0.4167  [565s]  (EMA)
+08:14:24   -> 新最优 AUC=0.7971, 已保存 best.pt (43.4MB)
+08:23:40 epoch 4/20  loss 1.0179  AUC 0.8022  macroF1@0.5 0.4188  [556s]  (EMA)
+08:23:41   -> 新最优 AUC=0.8022, 已保存 best.pt (43.4MB)
+08:33:02 epoch 5/20  loss 1.0011  AUC 0.7999  macroF1@0.5 0.4019  [562s]  (EMA)
+08:42:19 epoch 6/20  loss 0.8336  AUC 0.7925  macroF1@0.5 0.4097  [557s]  (EMA)
+08:51:40 epoch 7/20  loss 0.6610  AUC 0.7863  macroF1@0.5 0.4140  [561s]  (EMA)
+09:00:58 epoch 8/20  loss 0.3025  AUC 0.7856  macroF1@0.5 0.3950  [557s]  (EMA)
+09:10:21 epoch 9/20  loss 0.6291  AUC 0.7807  macroF1@0.5 0.3898  [563s]  (EMA)
+09:19:31 epoch 10/20  loss 0.2787  AUC 0.7736  macroF1@0.5 0.3880  [550s]  (EMA)
+09:19:31 [early-stop] 连续 6 轮未提升, 停止(best AUC=0.8022)
+09:19:32 done. best macroAUC = 0.8022
+09:19:32 [compliance] 已写入 D://xiangmu//x//17_v21合并训练//runs//v21_merged\compliance.json
