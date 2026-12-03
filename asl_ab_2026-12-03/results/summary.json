@@ -1,0 +1,69 @@
+{
+  "experiment": "Tiny@448 纯BCE vs ASL（干净早停 + 新综合分）",
+  "date": "2026-12-03",
+  "protocol": "clean early stop: inner 10% by subject (选轮用 0.5*macroROC + 0.5*macroPR)，outer 只在最后评一次",
+  "arch": "convnext_tiny",
+  "res": 448,
+  "bs": 8,
+  "epochs": 12,
+  "lr": 2e-4,
+  "head_lr": 2e-3,
+  "weight_decay": 0.05,
+  "norm": "fixed mean/std = 0.449/0.226（harness 口径，非逐图）",
+  "data": "旧 448 缓存；2 折 subject 切分，fold 0 为外层；内层 10% 从训练侧按 subject 切",
+  "outer": {"studies": 9250, "c1_pos": 334, "c4_pos": 733, "c8_pos": 2296},
+  "arms": {
+    "bce": {
+      "loss": "BCEWithLogitsLoss（无 pos_weight，与部署配方一致）",
+      "selected_epoch": 6,
+      "macro_roc": 0.7816,
+      "macro_pr": 0.3981,
+      "composite": 0.5898,
+      "gate": 0.220,
+      "wf1": 0.5235,
+      "last_epoch_composite": 0.5796,
+      "contaminated_peak_composite": 0.6017
+    },
+    "asl": {
+      "loss": "ASL(gamma_neg=4, gamma_pos=0, clip=0.05)",
+      "selected_epoch": 8,
+      "macro_roc": 0.7866,
+      "macro_pr": 0.4053,
+      "composite": 0.5959,
+      "gate": 0.570,
+      "wf1": 0.5305,
+      "last_epoch_composite": 0.5871,
+      "contaminated_peak_composite": 0.5959
+    }
+  },
+  "delta_asl_minus_bce": {
+    "macro_roc": 0.0050,
+    "macro_pr": 0.0072,
+    "composite": 0.0061,
+    "wf1": 0.0070
+  },
+  "bootstrap": {"unit": "study", "reps": 500, "delta_composite": 0.0061, "ci95": [0.0032, 0.0096]},
+  "per_class": {
+    "c1":  {"roc_bce": 0.646, "roc_asl": 0.666, "d_roc": 0.019, "pr_bce": 0.067, "pr_asl": 0.078, "d_pr": 0.011},
+    "c2":  {"roc_bce": 0.791, "roc_asl": 0.786, "d_roc": -0.005, "pr_bce": 0.202, "pr_asl": 0.195, "d_pr": -0.007},
+    "c3":  {"roc_bce": 0.775, "roc_asl": 0.774, "d_roc": -0.001, "pr_bce": 0.168, "pr_asl": 0.168, "d_pr": 0.000},
+    "c4":  {"roc_bce": 0.657, "roc_asl": 0.677, "d_roc": 0.021, "pr_bce": 0.132, "pr_asl": 0.146, "d_pr": 0.014},
+    "c5":  {"roc_bce": 0.864, "roc_asl": 0.863, "d_roc": -0.001, "pr_bce": 0.457, "pr_asl": 0.473, "d_pr": 0.016},
+    "c6":  {"roc_bce": 0.786, "roc_asl": 0.783, "d_roc": -0.003, "pr_bce": 0.480, "pr_asl": 0.483, "d_pr": 0.002},
+    "c7":  {"roc_bce": 0.795, "roc_asl": 0.796, "d_roc": 0.001, "pr_bce": 0.485, "pr_asl": 0.495, "d_pr": 0.010},
+    "c8":  {"roc_bce": 0.722, "roc_asl": 0.740, "d_roc": 0.018, "pr_bce": 0.436, "pr_asl": 0.454, "d_pr": 0.018},
+    "c9":  {"roc_bce": 0.902, "roc_asl": 0.900, "d_roc": -0.001, "pr_bce": 0.742, "pr_asl": 0.747, "d_pr": 0.006},
+    "c10": {"roc_bce": 0.879, "roc_asl": 0.880, "d_roc": 0.002, "pr_bce": 0.811, "pr_asl": 0.814, "d_pr": 0.003}
+  },
+  "criteria": {
+    "composite_delta_ge_0.003": true,
+    "wf1_not_below_minus_0.002": true,
+    "no_c9_c10_sacrifice": true
+  },
+  "caveats": [
+    "单折（fold 0），非五折",
+    "harness 配方（lr 2e-4/2e-3、wd 0.05、固定 mean/std、旧 30k 数据），非部署配方",
+    "Gate 由 0.220 漂移到 0.570，采纳需重拟合并申报",
+    "选轮用内层 10%，外层只评一次（干净）"
+  ]
+}
