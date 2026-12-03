@@ -1,0 +1,20 @@
+{
+ "0.15": {
+  "gate_support_weighted": 0.225,
+  "f1_support_weighted": 0.5282711857470725,
+  "gate_micro10": 0.27,
+  "f1_micro10": 0.5890933200729322
+ },
+ "0.50": {
+  "gate_support_weighted": 0.24,
+  "f1_support_weighted": 0.5266463428836585,
+  "gate_micro10": 0.26,
+  "f1_micro10": 0.5885983433490336
+ },
+ "0.20": {
+  "gate_support_weighted": 0.23,
+  "f1_support_weighted": 0.5275262512956398,
+  "gate_micro10": 0.275,
+  "f1_micro10": 0.5896108234508101
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "gpu": "Tesla T4",
+ "vram_total_mb": 16704.4,
+ "scale_real_study": 2814,
+ "scale_sim_study_equiv": 3170.7,
+ "batches": 100,
+ "images_per_batch": 52,
+ "total_images": 5200,
+ "peak_allocated_mb": 644.9,
+ "peak_reserved_mb": 964.7,
+ "threshold_mb": 13000,
+ "headroom_mb": 12035.3,
+ "reserved_drift_mb": 0.0,
+ "total_seconds": 104.7,
+ "marks": [
+  {
+   "batch": 1,
+   "allocated_mb": 397.4,
+   "reserved_mb": 415.2,
+   "peak_allocated_mb": 644.9
+  },
+  {
+   "batch": 2,
+   "allocated_mb": 397.4,
+   "reserved_mb": 415.2,
+   "peak_allocated_mb": 644.9
+  },
+  {
+   "batch": 5,
+   "allocated_mb": 397.4,
+   "reserved_mb": 415.2,
+   "peak_allocated_mb": 644.9
+  },
+  {
+   "batch": 10,
+   "allocated_mb": 397.4,
+   "reserved_mb": 415.2,
+   "peak_allocated_mb": 644.9
+  },
+  {
+   "batch": 25,
+   "allocated_mb": 397.4,
+   "reserved_mb": 415.2,
+   "peak_allocated_mb": 644.9
+  },
+  {
+   "batch": 50,
+   "allocated_mb": 397.4,
+   "reserved_mb": 415.2,
+   "peak_allocated_mb": 644.9
+  },
+  {
+   "batch": 75,
+   "allocated_mb": 397.4,
+   "reserved_mb": 415.2,
+   "peak_allocated_mb": 644.9
+  },
+  {
+   "batch": 100,
+   "allocated_mb": 397.4,
+   "reserved_mb": 415.2,
+   "peak_allocated_mb": 644.9
+  }
+ ]
+}
