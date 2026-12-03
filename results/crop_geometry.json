@@ -1,0 +1,25 @@
+{
+ "A_scale075": {
+  "scale_min": 0.75,
+  "n": 19999,
+  "fallback_keep_full": 1,
+  "scale_mean": 0.8423751967282,
+  "side_len_mean_px": 469.6355599820865,
+  "edge_lost_frac_mean": 0.08274304690998746,
+  "edge_lost_frac_p95": 0.12904639580281752,
+  "crop_h_min": 408,
+  "crop_w_min": 409
+ },
+ "B_scale090": {
+  "scale_min": 0.9,
+  "n": 19662,
+  "fallback_keep_full": 338,
+  "scale_mean": 0.9335262649782636,
+  "side_len_mean_px": 494.6469889551342,
+  "edge_lost_frac_mean": 0.03389259969700343,
+  "edge_lost_frac_p95": 0.0499497276356734,
+  "crop_h_min": 460,
+  "crop_w_min": 461
+ },
+ "note": "代理指标；无病灶定位，不能代替 R2 第1步的人工保留率统计"
+}
