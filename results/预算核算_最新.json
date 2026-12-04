@@ -1,0 +1,55 @@
+{
+ "label": "v7b 双B3少一Tiny",
+ "members": [
+  [
+   "tiny_s42",
+   0.25
+  ],
+  [
+   "tiny_s43",
+   0.25
+  ],
+  [
+   "b3_new",
+   0.25
+  ],
+  [
+   "b3_seed2",
+   0.25
+  ]
+ ],
+ "predicted_ms_per_study": 75.82,
+ "weight_mb": 309.5,
+ "ok_cost": true,
+ "ok_weight": true,
+ "per_member": [
+  {
+   "name": "tiny_s42",
+   "size": 448,
+   "weight": 0.25,
+   "ms_per_img": 1.6987312492346973,
+   "mb": 111.4
+  },
+  {
+   "name": "tiny_s43",
+   "size": 448,
+   "weight": 0.25,
+   "ms_per_img": 1.6485750002175337,
+   "mb": 111.4
+  },
+  {
+   "name": "b3_new",
+   "size": 384,
+   "weight": 0.25,
+   "ms_per_img": 1.9504937499732478,
+   "mb": 43.4
+  },
+  {
+   "name": "b3_seed2",
+   "size": 384,
+   "weight": 0.25,
+   "ms_per_img": 1.9755375005843234,
+   "mb": 43.4
+  }
+ ]
+}

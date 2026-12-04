@@ -102,7 +102,7 @@ def infer_fold5():
     arr = np.load(CACHE, mmap_mode="r")
     probs = {}
     for tag, ck, sz, _w in MEMBERS:
-        fp = os.path.join(PROBS, f"{tag}.npy")
+        fp = os.path.join(PROBS, f"{tag}_{sz}.npy")
         if os.path.exists(fp):
             probs[tag] = np.load(fp)
             print(f"    [cache] {tag}")
@@ -110,18 +110,15 @@ def infer_fold5():
         if not os.path.exists(ck):
             raise SystemExit(f"缺成员权重: {ck}（训练还没完成？）")
         model = load_spec_member(ck, sz)
+        # 用与 quick_select 完全相同的预处理路径（per_image 归一化 + 单通道）
+        from cxr.infer import preprocess as _pre
         out = np.zeros((len(idx), 10), dtype=np.float64)
         t0 = time.time()
         B = 32
         for i0 in range(0, len(idx), B):
             sl = idx[i0:i0 + B]
-            x = torch.from_numpy(np.ascontiguousarray(arr[sl])).float()[:, None] / 255.0
-            x = torch.nn.functional.interpolate(
-                x, size=(sz, sz), mode="bilinear", align_corners=False, antialias=True)
-            x = x.repeat(1, 3, 1, 1).cuda()
-            m = torch.tensor([0.485, 0.456, 0.406], device="cuda").view(1, 3, 1, 1)
-            s = torch.tensor([0.229, 0.224, 0.225], device="cuda").view(1, 3, 1, 1)
-            x = (x - m) / s
+            xs = [_pre(np.ascontiguousarray(arr[j]), sz, "per_image") for j in sl]
+            x = torch.stack(xs).cuda().float()
             with torch.inference_mode(), torch.autocast("cuda", dtype=torch.float16):
                 lg = model(x)
             if isinstance(lg, (tuple, list)):
